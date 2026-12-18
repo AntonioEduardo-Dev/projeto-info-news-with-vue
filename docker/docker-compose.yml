@@ -1,16 +1,14 @@
-version: '3.8'
-
 services:
   web:
-    build: .
-    container_name: php_app
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: vue_app
     ports:
-      - "8080:80"
+      - "8000:8000"
     volumes:
-      - ../:/var/www/html
-    networks:
-      - app-network
-
-networks:
-  app-network:
-    driver: bridge
+      # Código montado para hot reload; node_modules fica no volume anônimo da imagem
+      - ..:/app
+      - /app/node_modules
+    environment:
+      - CHOKIDAR_USEPOLLING=true

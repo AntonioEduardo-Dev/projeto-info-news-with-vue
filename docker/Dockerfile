@@ -1,37 +1,15 @@
-FROM php:8.2-apache
+FROM node:20-alpine
 
-# Instala pacotes e extensões PHP
-RUN apt-get update && apt-get upgrade -y && apt-get install -y \
-    apt-utils \
-    nano \
-    wget \
-    dialog \
-    build-essential \
-    git \
-    curl \
-    zip \
-    unzip \
-    zlib1g-dev \
-    libfreetype6-dev \
-    libjpeg62-turbo-dev \
-    libpng-dev \
-    libzip-dev \
-    cron \
- && docker-php-ext-configure gd --with-freetype --with-jpeg \
- && docker-php-ext-install gd pdo pdo_mysql mysqli opcache
+WORKDIR /app
 
-# Instala o Composer
-RUN curl -sS https://getcomposer.org/installer \
-    | php -- --install-dir=/usr/local/bin --filename=composer
+# Instala as dependências primeiro para aproveitar o cache de camadas
+COPY package.json package-lock.json ./
+RUN npm ci
 
-# Ativa módulos do Apache
-RUN a2enmod rewrite headers
+# Copia o restante do projeto
+COPY . .
 
-# Copia os arquivos do projeto para o diretório padrão do Apache
-COPY . /var/www/html/
+EXPOSE 8000
 
-# Ajusta permissões
-RUN chown -R www-data:www-data /var/www/html
-
-# Expõe a porta 80
-EXPOSE 80
+# --host expõe o servidor fora do container; a porta 8000 vem do vite.config.js
+CMD ["npm", "run", "dev", "--", "--host"]
