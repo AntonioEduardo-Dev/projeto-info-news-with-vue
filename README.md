@@ -38,6 +38,22 @@ Projeto refeito com Vue 3, Vue Router, Vite, Bootstrap e Tailwind CSS.
    npm run dev -- --host
    ```
 
+## Subir com Docker
+
+Pré-requisito: [Docker](https://docs.docker.com/get-docker/) com Docker Compose.
+
+1. Na raiz do projeto, suba o container:
+
+   ```bash
+   docker compose -f docker/docker-compose.yml up --build
+   ```
+
+2. Abra no navegador: http://localhost:8000
+
+Para parar, pressione `Ctrl+C` ou rode `docker compose -f docker/docker-compose.yml down`.
+
+O código é montado no container, então alterações em `src/` aparecem com hot reload. As dependências são instaladas na imagem; se mudar `package.json`, rode novamente com `--build`.
+
 ## Outros comandos
 
 | Comando | Descrição |
