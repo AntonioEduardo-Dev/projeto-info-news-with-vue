@@ -1,49 +1,47 @@
 <template>
-  <div class="space-y-16">
-    <div class="text-center space-y-6 py-10">
-      <h1 class="text-5xl md:text-7xl font-black text-brand-dark tracking-tighter">
+  <div class="space-y-14">
+    <section class="text-center space-y-5 pt-2">
+      <h1 class="text-6xl md:text-8xl font-black text-ink tracking-tighter leading-none">
         INFO<span class="text-gradient">NEWS</span>
       </h1>
       <div class="flex items-center justify-center gap-4">
-        <div class="h-px w-12 bg-gray-300"></div>
-        <p class="text-slate-500 uppercase tracking-widest text-sm font-semibold">Portal de Tecnologia & Inovação</p>
-        <div class="h-px w-12 bg-gray-300"></div>
+        <span class="h-px w-12 bg-brand/40"></span>
+        <p class="text-muted uppercase tracking-[0.25em] text-sm font-semibold">Portal de Tecnologia &amp; Inovação</p>
+        <span class="h-px w-12 bg-brand/40"></span>
       </div>
-    </div>
+    </section>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-      <div v-for="(post, index) in posts" :key="index" class="group bg-white rounded-3xl overflow-hidden border border-slate-200 neo-shadow transition-all duration-500 hover:shadow-2xl hover:-translate-y-3">
-        <div class="relative overflow-hidden aspect-video">
-          <img :src="post.image" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" :alt="post.title">
-          <div class="absolute top-4 left-4">
-            <span class="bg-brand-blue text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg">
-              {{ post.category }}
-            </span>
-          </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <article v-for="(post, index) in posts" :key="post.id"
+        :class="['group flex flex-col panel overflow-hidden transition-all duration-500 hover:shadow-[var(--shadow-lift)] hover:-translate-y-2', index === 0 ? 'md:col-span-2 lg:col-span-2' : '']">
+        <div class="relative overflow-hidden" :class="index === 0 ? 'aspect-[16/8]' : 'aspect-video'">
+          <img :src="post.image" :alt="post.title" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+          <span class="absolute top-4 left-4 bg-brand text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg">
+            {{ post.category }}
+          </span>
           <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
-            <button @click="openNews(post)" class="bg-white text-brand-dark px-4 py-2 rounded-lg font-bold text-sm hover:bg-brand-blue hover:text-white transition-colors">
-              Ler Notícia Completa
+            <button @click="openNews(post)" class="bg-white text-ink px-4 py-2 rounded-lg font-bold text-sm hover:bg-brand hover:text-white transition-colors">
+              Ler notícia completa
             </button>
           </div>
         </div>
-        <div class="p-8 space-y-4">
-          <div class="flex justify-between items-center">
-             <span class="text-xs font-medium text-slate-400">{{ post.date }}</span>
-             <span class="text-xs font-bold text-brand-blue">{{ post.readTime }} min read</span>
+
+        <div class="p-7 flex flex-col gap-3 flex-grow">
+          <div class="flex justify-between items-center text-xs font-semibold">
+            <span class="text-slate-400">{{ post.date }}</span>
+            <span class="text-brand-hover">{{ post.readTime }} min de leitura</span>
           </div>
-          <h5 class="text-2xl font-bold text-brand-dark leading-tight group-hover:text-brand-blue transition-colors">
+          <h2 :class="index === 0 ? 'text-3xl md:text-4xl' : 'text-2xl'" class="font-bold text-ink leading-tight group-hover:text-brand-hover transition-colors">
             {{ post.title }}
-          </h5>
-          <p class="text-slate-500 line-clamp-3 leading-relaxed">
-            {{ post.text }}
-          </p>
-          <div class="pt-6 border-t border-slate-100 flex justify-between items-center">
-            <button @click="openNews(post)" class="text-brand-blue font-bold text-sm hover:text-blue-700 transition-colors flex items-center gap-1">
-              Continuar lendo <span class="text-lg">→</span>
+          </h2>
+          <p class="text-muted leading-relaxed line-clamp-3">{{ post.text }}</p>
+          <div class="pt-5 mt-auto border-t border-line">
+            <button @click="openNews(post)" class="inline-flex items-center gap-2 text-brand-hover font-bold text-sm hover:gap-3 transition-all duration-300">
+              Continuar lendo <span aria-hidden="true">→</span>
             </button>
           </div>
         </div>
-      </div>
+      </article>
     </div>
   </div>
 </template>

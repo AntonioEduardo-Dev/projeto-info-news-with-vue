@@ -1,14 +1,17 @@
 <template>
-  <header class="relative w-full py-12 bg-brand-dark overflow-hidden">
-    <!-- Animated background shapes -->
-    <div class="absolute top-0 left-0 w-96 h-96 bg-brand-blue/20 rounded-full -translate-x-1/2 -translate-y-1/2 blur-[100px] animate-pulse"></div>
-    <div class="absolute bottom-0 right-0 w-96 h-96 bg-blue-600/10 rounded-full translate-x-1/3 translate-y-1/3 blur-[100px]"></div>
-    
-    <div class="container mx-auto px-4 relative z-10 flex justify-center">
+  <header class="relative w-full overflow-hidden bg-brand-dark">
+    <!-- Grade sutil de fundo -->
+    <div class="absolute inset-0 opacity-[0.07] [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:40px_40px]"></div>
+    <!-- Brilhos animados (animate-pulse preservado) -->
+    <div class="absolute -top-24 -left-24 w-96 h-96 bg-brand/25 rounded-full blur-[100px] animate-pulse"></div>
+    <div class="absolute -bottom-24 -right-16 w-96 h-96 bg-blue-600/20 rounded-full blur-[100px]"></div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-4 py-12 md:py-16 flex flex-col items-center gap-5">
       <div class="relative group">
-        <div class="absolute -inset-1 bg-gradient-to-r from-brand-blue to-blue-600 rounded-lg blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
-        <img src="/images/header.svg" alt="header" class="relative h-20 md:h-32 object-contain transition-transform duration-500 hover:scale-105" />
+        <div class="absolute -inset-2 bg-gradient-to-r from-brand to-blue-600 rounded-2xl blur-lg opacity-30 group-hover:opacity-60 transition duration-1000 group-hover:duration-200"></div>
+        <img src="/images/header.svg" alt="Info-News" class="relative h-20 md:h-28 object-contain rounded-xl transition-transform duration-500 hover:scale-105" />
       </div>
+      <p class="text-slate-400 text-sm uppercase tracking-[0.3em] font-semibold">Tecnologia · Inovação · Curadoria</p>
     </div>
   </header>
 </template>

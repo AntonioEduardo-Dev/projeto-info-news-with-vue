@@ -2,7 +2,6 @@ import { createApp } from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
 import App from './App.vue'
 import './assets/main.css'
-import 'bootstrap/dist/css/bootstrap.min.css'
 
 const routes = [
   { path: '/', component: () => import('./views/HomeView.vue') },

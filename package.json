@@ -10,7 +10,6 @@
     "start": "vite build && serve -s dist -l 8000"
   },
   "dependencies": {
-    "bootstrap": "^5.3.3",
     "vue": "^3.5.0",
     "vue-router": "^4.4.0"
   },

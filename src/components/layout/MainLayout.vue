@@ -2,10 +2,8 @@
   <div class="min-h-screen flex flex-col">
     <TheHeader />
     <TheNavbar />
-    <main class="flex-grow container mx-auto px-4 py-8">
-      <div class="content-box p-6 md:p-10 min-h-[60vh]">
-        <slot />
-      </div>
+    <main class="flex-grow w-full max-w-6xl mx-auto px-4 md:px-6 py-10 md:py-14">
+      <slot />
     </main>
     <TheFooter />
   </div>

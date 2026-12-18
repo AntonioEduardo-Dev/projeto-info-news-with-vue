@@ -1,6 +1,6 @@
 # PROJETO ESCOLAR DE 2017 - REFEITO
 
-Projeto refeito com Vue 3, Vue Router, Vite, Bootstrap e Tailwind CSS.
+Projeto refeito com Vue 3, Vue Router, Vite e Tailwind CSS.
 
 ## Pré-requisitos
 

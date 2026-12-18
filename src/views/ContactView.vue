@@ -1,71 +1,63 @@
 <template>
-  <div class="max-w-6xl mx-auto space-y-20">
-    <div class="text-center space-y-4">
-      <h2 class="text-5xl font-black text-brand-dark tracking-tighter">
-        Conecte-se <span class="text-gradient">Conosco</span>
-      </h2>
-      <p class="text-slate-500 text-lg">Dúvidas, parcerias ou feedbacks? Nossa equipe está pronta para ouvir.</p>
-    </div>
+  <div class="max-w-6xl mx-auto space-y-16">
+    <header class="text-center space-y-4">
+      <span class="eyebrow">Fale com a gente</span>
+      <h1 class="section-title">Conecte-se <span class="text-gradient">conosco</span></h1>
+      <p class="text-muted text-lg">Dúvidas, parcerias ou feedbacks? Nossa equipe está pronta para ouvir.</p>
+    </header>
 
-    <div class="grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
-      <div class="lg:col-span-2 space-y-8">
-        <h3 class="text-2xl font-bold text-brand-dark flex items-center gap-3">
-          <span class="w-2 h-8 bg-brand-blue rounded-full"></span>
-          Time de Desenvolvimento
-        </h3>
-        <div class="space-y-4">
-          <div v-for="dev in developers" :key="dev.name" class="p-6 bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col space-y-2 hover:border-brand-blue transition-all duration-300 group">
-            <div class="flex justify-between items-center">
-              <p class="font-bold text-lg text-brand-dark group-hover:text-brand-blue transition-colors">{{ dev.name }}</p>
-              <span class="text-[10px] font-bold bg-slate-100 text-slate-500 px-2 py-1 rounded uppercase tracking-tighter">Dev</span>
-            </div>
-            <div class="flex flex-col gap-1">
-              <p class="text-sm text-slate-500 flex items-center gap-2">
-                <span class="text-brand-blue">📞</span> {{ dev.phone }}
-              </p>
-              <a :href="'mailto:' + dev.email" class="text-sm text-brand-blue font-medium hover:underline flex items-center gap-2">
-                <span class="text-brand-blue">✉️</span> {{ dev.email }}
-              </a>
-            </div>
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-10 items-start">
+      <section class="lg:col-span-2 space-y-5">
+        <h2 class="text-2xl font-bold text-ink flex items-center gap-3">
+          <span class="w-1.5 h-7 bg-brand rounded-full"></span>
+          Time de desenvolvimento
+        </h2>
+        <div v-for="dev in developers" :key="dev.name"
+          class="group panel p-6 flex flex-col gap-3 hover:border-brand hover:-translate-y-1 transition-all duration-300">
+          <div class="flex justify-between items-center">
+            <p class="font-bold text-lg text-ink group-hover:text-brand-hover transition-colors">{{ dev.name }}</p>
+            <span class="text-[10px] font-bold bg-brand-tint text-brand-hover px-2.5 py-1 rounded-full uppercase tracking-wider">Dev</span>
           </div>
+          <p class="text-sm text-muted flex items-center gap-2"><span aria-hidden="true">📞</span> {{ dev.phone }}</p>
+          <a :href="'mailto:' + dev.email" class="text-sm text-brand-hover font-semibold hover:underline flex items-center gap-2">
+            <span aria-hidden="true">✉️</span> {{ dev.email }}
+          </a>
         </div>
-      </div>
+      </section>
 
-      <div class="lg:col-span-3 bg-white p-10 rounded-3xl shadow-2xl border border-slate-100 space-y-8">
+      <section class="lg:col-span-3 panel p-8 md:p-10 space-y-8">
         <div class="text-center space-y-2">
-          <h3 class="text-2xl font-bold text-brand-dark">Sua Opinião Importa</h3>
-          <p class="text-slate-400 text-sm">Ajude-nos a construir o melhor portal de notícias.</p>
+          <h2 class="text-2xl font-bold text-ink">Sua opinião importa</h2>
+          <p class="text-muted text-sm">Ajude-nos a construir o melhor portal de notícias.</p>
         </div>
-        <form @submit.prevent="handleSubmit" class="space-y-6">
-          <div class="space-y-2">
-            <label class="text-sm font-bold text-slate-600 ml-1">Mensagem / Sugestão</label>
-            <textarea 
-              v-model="comment"
-              class="w-full p-4 rounded-2xl bg-slate-50 border border-slate-200 focus:ring-2 focus:ring-brand-blue focus:bg-white outline-none transition-all text-slate-700"
-              rows="5" 
-              placeholder="Como podemos melhorar o Info-News?"
-            ></textarea>
-          </div>
-          
-          <div class="space-y-4">
-            <p class="text-sm font-bold text-slate-600 ml-1 text-center">O que você achou da experiência?</p>
-            <div class="flex gap-4">
-              <label class="flex-1 flex items-center justify-center gap-3 p-4 rounded-2xl border border-slate-200 cursor-pointer transition-all duration-300 has-[:checked]:bg-brand-blue has-[:checked]:text-white has-[:checked]:border-brand-blue hover:bg-slate-50">
-                <input type="radio" name="option" value="gostei" v-model="feedback" class="hidden">
-                <span class="font-bold">⭐ Excelente</span>
-              </label>
-              <label class="flex-1 flex items-center justify-center gap-3 p-4 rounded-2xl border border-slate-200 cursor-pointer transition-all duration-300 has-[:checked]:bg-red-500 has-[:checked]:text-white has-[:checked]:border-red-500 hover:bg-red-50">
-                <input type="radio" name="option" value="nao-gostei" v-model="feedback" class="hidden">
-                <span class="font-bold">⚠️ Regular</span>
-              </label>
-            </div>
+
+        <form @submit.prevent="handleSubmit" class="space-y-7">
+          <div>
+            <label for="message" class="label">Mensagem / sugestão</label>
+            <textarea id="message" v-model="comment" rows="5" class="field resize-y" placeholder="Como podemos melhorar o Info-News?"></textarea>
           </div>
 
-          <button type="submit" class="w-full bg-brand-dark text-white py-4 rounded-2xl font-bold hover:bg-brand-blue transition-all shadow-xl hover:shadow-brand-blue/30 active:scale-95">
-            Enviar Feedback
-          </button>
+          <fieldset class="space-y-3">
+            <legend class="label text-center w-full">O que você achou da experiência?</legend>
+            <div class="grid grid-cols-2 gap-4">
+              <label class="cursor-pointer">
+                <input type="radio" name="option" value="gostei" v-model="feedback" class="peer sr-only">
+                <span class="flex items-center justify-center gap-2 h-full p-4 rounded-2xl border border-line font-bold text-slate-600 transition-all duration-300 hover:bg-brand-light peer-checked:bg-brand peer-checked:text-white peer-checked:border-brand peer-checked:shadow-[var(--shadow-glow)] peer-focus-visible:ring-4 peer-focus-visible:ring-brand/20">
+                  ⭐ Excelente
+                </span>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="option" value="nao-gostei" v-model="feedback" class="peer sr-only">
+                <span class="flex items-center justify-center gap-2 h-full p-4 rounded-2xl border border-line font-bold text-slate-600 transition-all duration-300 hover:bg-red-50 peer-checked:bg-red-500 peer-checked:text-white peer-checked:border-red-500 peer-checked:shadow-[0_10px_24px_-6px_rgb(239_68_68/0.45)] peer-focus-visible:ring-4 peer-focus-visible:ring-red-500/20">
+                  ⚠️ Regular
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="btn-primary w-full">Enviar feedback</button>
         </form>
-      </div>
+      </section>
     </div>
   </div>
 </template>
